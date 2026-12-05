@@ -1,0 +1,14 @@
+INSTRUCCIONES · Mi agenda personal
+
+1. Copia la carpeta completa agenda-personal dentro de C:\xampp\htdocs.
+2. Inicia Apache desde XAMPP Control Panel.
+3. Abre en Chrome: http://localhost/agenda-personal/
+4. Agrega actividades desde el formulario. Puedes asignar categoría, fecha, hora, lugar y notas.
+5. Marca actividades como completadas o importantes; usa los filtros y el buscador.
+6. Para probar sin conexión: abre la agenda una vez con Internet, espera a que cargue y después usa DevTools > Network > Offline. Mantén Apache activo.
+7. Los registros se guardan en el almacenamiento local del navegador de ese dispositivo. No se sincronizan automáticamente entre equipos.
+
+IMPORTANTE
+- Mantén juntos index.html, app.js, estilos.css, sw.js, manifest.webmanifest e iconos.
+- No cambies los nombres de esos archivos.
+- Cada agenda usa su propia clave de almacenamiento y caché para que sus datos no se mezclen.
