@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#784256">
+<meta name="description" content="Agenda personal sin conexión">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./estilos.css">
+<script src="./app.js" defer></script>
+<title>Mi agenda personal</title>
+</head>
+<body>
+<main class="shell">
+  <header class="hero">
+    <div class="topline"><span class="mark">✓</span><span>AGENDA</span><span class="offline-pill" id="connection">En línea</span></div>
+    <p class="eyebrow">MI ESPACIO · ORGANIZACIÓN DIARIA</p>
+    <h1>Mi agenda personal</h1>
+    <p class="intro">Ten a la mano tus compromisos, pendientes, hábitos y recordatorios.</p>
+    <div class="hero-bottom"><span id="today-label"></span><span class="privacy">Tus registros se guardan en este dispositivo.</span></div>
+  </header>
+
+  <p id="cache-message" class="notice" hidden role="status">Estás sin conexión. Puedes consultar y editar tu agenda guardada.</p>
+
+  <section class="panel" aria-labelledby="new-title">
+    <div class="section-heading"><div><p class="eyebrow">NUEVO REGISTRO</p><h2 id="new-title">Agregar actividad</h2></div><span class="plus">＋</span></div>
+    <form id="task-form">
+      <label class="full">Actividad o pendiente
+        <input id="task-title" name="title" maxlength="90" placeholder="Ejemplo: cita, pago, compromiso o actividad personal." required>
+      </label>
+      <div class="form-grid">
+        <label>Categoría
+          <select id="category" name="category"><option value="Pendiente">Pendiente</option><option value="Cita">Cita</option><option value="Pago">Pago</option><option value="Hábito">Hábito</option><option value="Meta">Meta</option><option value="Compra">Compra</option><option value="Otro">Otro</option></select>
+        </label>
+        <label>Fecha
+          <input id="task-date" name="date" type="date">
+        </label>
+        <label>Hora
+          <input id="task-time" name="time" type="time">
+        </label>
+        <label>Lugar (opcional)
+          <input id="task-place" name="place" maxlength="70" placeholder="Ej. Aula / casa / en línea">
+        </label>
+      </div>
+      <label class="full">Notas (opcional)
+        <textarea id="task-notes" name="notes" rows="2" maxlength="240" placeholder="Detalles, enlaces o cosas que no quieres olvidar..."></textarea>
+      </label>
+      <button class="primary-btn" type="submit">Guardar en mi agenda</button>
+      <p id="form-message" class="form-message" role="status"></p>
+    </form>
+  </section>
+
+  <section class="agenda-section" aria-labelledby="agenda-title">
+    <div class="section-heading"><div><p class="eyebrow">TU LISTA</p><h2 id="agenda-title">Mi día a día</h2></div><span class="count" id="count">0 actividades</span></div>
+    <div class="filters">
+      <label>Mostrar
+        <select id="filter">
+          <option value="all">Todas</option>
+          <option value="pending">Pendientes</option>
+          <option value="done">Completadas</option>
+          <option value="important">Importantes</option>
+        </select>
+      </label>
+      <label>Buscar
+        <input id="search" type="search" placeholder="Buscar actividad...">
+      </label>
+    </div>
+    <div id="tasks" class="tasks" aria-live="polite"></div>
+    <p class="footnote">Consejo: marca como importante lo que no quieres perder de vista. La agenda también funciona sin Internet después de abrirla una vez con conexión.</p>
+  </section>
+  <footer>Hecha para organizarte · Guarda tus cambios con el botón de cada actividad.</footer>
+</main>
+</body>
+</html>
