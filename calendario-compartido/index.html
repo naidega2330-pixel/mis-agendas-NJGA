@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7edf2">
+  <meta name="description" content="Un calendario privado y compartido para organizar planes entre amigas.">
+  <title>Nuestro calendario</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Nuestro calendario">
+        <span class="brand-mark">♡</span>
+        <span><strong>Nuestro calendario</strong><small>planes que compartimos</small></span>
+      </a>
+      <div class="top-actions">
+        <span id="connection-status" class="connection"><i></i> En línea</span>
+        <button id="logout-btn" class="text-button hidden" type="button">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section id="auth-view" class="auth-layout">
+      <div class="welcome-panel">
+        <span class="eyebrow">UN ESPACIO PARA LAS DOS</span>
+        <h1>Los planes se disfrutan más <em>cuando se comparten.</em></h1>
+        <p>Organiza tus planes en calendarios privados: uno con tu pareja, otro con tus amistades y otro con tu familia.</p>
+        <div class="welcome-notes">
+          <span>♡ Eventos compartidos</span><span>♡ Grupos independientes</span><span>♡ Sincronización en la nube</span>
+        </div>
+      </div>
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login" type="button">Iniciar sesión</button>
+          <button class="auth-tab" data-tab="signup" type="button">Crear cuenta</button>
+        </div>
+        <form id="auth-form">
+          <h2 id="auth-title">Qué gusto verte</h2>
+          <p id="auth-subtitle" class="muted">Ingresa para ver tus calendarios compartidos.</p>
+          <label>Correo electrónico<input id="auth-email" type="email" autocomplete="email" placeholder="tu@correo.com" required></label>
+          <label>Contraseña<input id="auth-password" type="password" minlength="8" autocomplete="current-password" placeholder="Mínimo 8 caracteres" required></label>
+          <button id="auth-submit" class="primary-button full" type="submit">Entrar</button>
+          <p id="auth-message" class="form-message" role="status"></p>
+          <p class="tiny-note">Al crear tu cuenta, Supabase podría enviarte un correo para confirmar tu dirección.</p>
+        </form>
+      </div>
+    </section>
+
+    <section id="setup-view" class="setup-view hidden">
+      <div class="section-heading">
+        <span class="eyebrow">TUS ESPACIOS</span>
+        <h1>Mis calendarios</h1>
+        <p id="setup-user-greeting" class="muted"></p>
+        <p class="muted">Puedes tener tantos calendarios como quieras. Cada uno es independiente y solo lo ven sus integrantes.</p>
+      </div>
+      <div id="calendar-list" class="calendar-list"></div>
+      <div class="setup-grid">
+        <article class="setup-card">
+          <span class="setup-icon">✿</span><h2>Crear calendario</h2>
+          <p>Por ejemplo: Josué y yo, amigas, familia o cualquier grupo.</p>
+          <form id="create-calendar-form">
+            <label>Nombre del calendario<input id="calendar-name" maxlength="50" placeholder="Ej. Familia González" required></label>
+            <button class="primary-button full" type="submit">＋ Crear calendario</button>
+          </form>
+        </article>
+        <article class="setup-card">
+          <span class="setup-icon lilac">♡</span><h2>Unirme con código</h2>
+          <p>Ingresa el código de invitación de cualquier calendario al que te hayan invitado.</p>
+          <form id="join-calendar-form">
+            <label>Código de invitación<input id="invite-code" maxlength="16" placeholder="Ej. A1B2C3D4" required></label>
+            <button class="secondary-button full" type="submit">Unirme al calendario</button>
+          </form>
+        </article>
+      </div>
+      <p id="setup-message" class="form-message" role="status"></p>
+    </section>
+
+    <section id="calendar-view" class="calendar-view hidden">
+      <div class="dashboard-heading">
+        <div><button id="back-calendars-btn" class="text-button back-button" type="button">← Mis calendarios</button><span class="eyebrow">ESPACIO COMPARTIDO</span><h1 id="calendar-title">Nuestros planes</h1><p id="welcome-user" class="muted"></p></div>
+        <button id="add-event-btn" class="primary-button" type="button"><span>＋</span> Nuevo evento</button>
+      </div>
+      <div class="dashboard-grid">
+        <section class="calendar-card">
+          <div class="month-toolbar">
+            <div><h2 id="month-label">Mes 2026</h2><p class="muted">Selecciona un día para ver sus planes</p></div>
+            <div class="month-controls"><button id="prev-month" aria-label="Mes anterior" type="button">‹</button><button id="today-btn" type="button">Hoy</button><button id="next-month" aria-label="Mes siguiente" type="button">›</button></div>
+          </div>
+          <div class="calendar-grid" id="calendar-grid">
+            <div class="weekday">Lun</div><div class="weekday">Mar</div><div class="weekday">Mié</div><div class="weekday">Jue</div><div class="weekday">Vie</div><div class="weekday">Sáb</div><div class="weekday">Dom</div>
+          </div>
+          <div class="legend"><span><i class="dot pink"></i> Plan</span><span><i class="dot lilac-dot"></i> Fecha especial</span><span><i class="dot mint"></i> Pendiente</span></div>
+        </section>
+        <aside class="side-column">
+          <section class="day-card">
+            <div class="day-card-heading"><div><span class="eyebrow">AGENDA DEL DÍA</span><h2 id="selected-date-label">Hoy</h2></div><span class="day-flower">✿</span></div>
+            <div id="day-events" class="day-events"><div class="empty-state">Aún no hay planes para este día.<br><span>¡Pueden agregar el primero!</span></div></div>
+          </section>
+          <section class="invite-card">
+            <div><span class="eyebrow">INVITA A TU GRUPO</span><h3>Comparte este calendario</h3><p>Comparte el código con todas las personas que quieras invitar.</p><p id="member-count" class="tiny-note">Integrantes</p></div>
+            <div class="invite-code-row"><strong id="invite-code-display">——</strong><button id="copy-code-btn" type="button" aria-label="Copiar código">Copiar</button></div>
+            <p id="invite-hint" class="tiny-note">Cada integrante debe crear su propia cuenta. No hay límite fijo de integrantes.</p>
+          </section>
+        </aside>
+      </div>
+      <footer class="app-footer">Hecho para compartir planes con cariño <span>♡</span></footer>
+    </section>
+  </main>
+
+  <div id="event-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-close="true"></div>
+    <section class="modal-card">
+      <div class="modal-heading"><div><span class="eyebrow">UN NUEVO PLAN</span><h2 id="modal-title">Agregar evento</h2></div><button id="close-modal" class="close-button" type="button" aria-label="Cerrar">×</button></div>
+      <form id="event-form">
+        <input id="event-id" type="hidden">
+        <label>Nombre del evento<input id="event-title" maxlength="90" placeholder="Ej. Cafecito y plática" required></label>
+        <div class="form-row">
+          <label>Fecha<input id="event-date" type="date" required></label>
+          <label>Hora<input id="event-time" type="time" value="17:00"></label>
+        </div>
+        <label>Lugar <span class="optional">(opcional)</span><input id="event-location" maxlength="100" placeholder="¿Dónde será?"></label>
+        <label>Categoría
+          <select id="event-category"><option value="Salida">Salida</option><option value="Cumpleaños">Cumpleaños</option><option value="Viaje">Viaje</option><option value="Reunión">Reunión</option><option value="Pendiente">Pendiente</option><option value="Fecha especial">Fecha especial</option><option value="Otro">Otro</option></select>
+        </label>
+        <label>Notas <span class="optional">(opcional)</span><textarea id="event-notes" rows="3" maxlength="500" placeholder="Detalles que quieran recordar..."></textarea></label>
+        <div class="modal-actions"><button id="delete-event-btn" class="danger-button hidden" type="button">Eliminar</button><span class="spacer"></span><button class="secondary-button" id="cancel-event" type="button">Cancelar</button><button class="primary-button" id="save-event-btn" type="submit">Guardar evento</button></div>
+        <p id="event-message" class="form-message" role="status"></p>
+      </form>
+    </section>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
