@@ -1,5 +1,5 @@
 /* CONFIGURACIÓN: sustituye estos valores con los datos de tu proyecto Supabase. */
-const SUPABASE_URL = "https://iaxmcswesxwqztivhnhv.supabase.co";";
+const SUPABASE_URL = "https://iaxmcswesxwqztivhnhv.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_cT9BvJ_xcaOv-lHKEpY1ug_0gIhx-nL";
 
 const $ = (id) => document.getElementById(id);
